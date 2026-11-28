@@ -176,6 +176,11 @@ h1{font-weight:500;font-size:clamp(38px,5.8vw,82px);line-height:1;letter-spacing
   .hero{min-height:auto}
   .hero__in{padding-block:48px 40px}
 }
+.ripple{position:absolute;left:0;top:0;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;pointer-events:none;z-index:0;opacity:0;
+  border:2px solid rgba(36,86,214,.55);background:radial-gradient(closest-side,rgba(36,86,214,0) 62%,rgba(36,86,214,.22) 90%,rgba(36,86,214,0) 100%);
+  animation:ripple 1.6s cubic-bezier(.15,.6,.25,1) forwards;animation-delay:var(--rd,0ms)}
+@keyframes ripple{0%{transform:scale(.04);opacity:.9}70%{opacity:.35}100%{transform:scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ripple{display:none}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -297,6 +302,25 @@ h1{font-weight:500;font-size:clamp(38px,5.8vw,82px);line-height:1;letter-spacing
   window.addEventListener('scroll',req,{passive:true});
   window.addEventListener('resize',req);
   update();
+})();
+</script>
+<script>
+(function(){
+  var hero=document.querySelector('.hero');
+  if(!hero||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  hero.addEventListener('pointerdown',function(e){
+    if(e.target.closest('a,button'))return;
+    var r=hero.getBoundingClientRect();
+    for(var i=0;i<3;i++){
+      var d=document.createElement('span');
+      d.className='ripple';
+      d.style.left=(e.clientX-r.left)+'px';
+      d.style.top=(e.clientY-r.top)+'px';
+      d.style.setProperty('--rd',(i*160)+'ms');
+      d.addEventListener('animationend',function(){this.remove()});
+      hero.appendChild(d);
+    }
+  });
 })();
 </script>
 </body>
