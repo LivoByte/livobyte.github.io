@@ -284,15 +284,23 @@ h1{font-weight:500;font-size:clamp(38px,5.8vw,82px);line-height:1;letter-spacing
   var links=document.querySelectorAll('.nav__links a');
   var map={};
   links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
-  if(!('IntersectionObserver' in window))return;
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(!e.isIntersecting)return;
-      links.forEach(function(a){a.removeAttribute('aria-current')});
-      var a=map[e.target.id];if(a)a.setAttribute('aria-current','true');
+  var ids=Object.keys(map);
+  var ticking=false;
+  function update(){
+    ticking=false;
+    var y=window.scrollY,off=96,cur=null;
+    ids.forEach(function(id){
+      var el=document.getElementById(id);
+      if(el&&el.getBoundingClientRect().top<=off)cur=id;
     });
-  },{rootMargin:'-45% 0px -50% 0px'});
-  Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
+    if(window.innerHeight+y>=document.documentElement.scrollHeight-2)cur=ids[ids.length-1];
+    links.forEach(function(a){a.removeAttribute('aria-current')});
+    if(cur&&map[cur])map[cur].setAttribute('aria-current','true');
+  }
+  function req(){if(!ticking){ticking=true;requestAnimationFrame(update)}}
+  window.addEventListener('scroll',req,{passive:true});
+  window.addEventListener('resize',req);
+  update();
 })();
 </script>
 </body>
