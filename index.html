@@ -58,7 +58,7 @@ ul{padding:0;list-style:none}
 .nav__bar{display:flex;align-items:center;gap:clamp(20px,3vw,40px)}
 .nav__links{padding-left:clamp(20px,3vw,40px);border-left:1px solid var(--rule)}
 .zlink{display:inline-flex;align-items:center;gap:9px;font-weight:500;letter-spacing:-.01em}
-.hero{position:relative;overflow:hidden;min-height:calc(100vh - 65px);display:flex;align-items:flex-end;border-bottom:1px solid var(--rule)}
+.hero{position:relative;overflow:hidden;min-height:calc(100vh - 65px);min-height:calc(100svh - 65px);display:flex;align-items:flex-end;border-bottom:1px solid var(--rule)}
 .halo{position:absolute;left:0;top:0;width:min(92vw,1400px);aspect-ratio:1;pointer-events:none;border-radius:50%;
   background:radial-gradient(closest-side,rgba(36,86,214,.34),rgba(36,86,214,.14) 45%,rgba(36,86,214,0) 100%);
   filter:blur(24px);transform:translate3d(calc(var(--hx,70vw) - 50%),calc(var(--hy,38%) - 50%),0);will-change:transform}
@@ -129,6 +129,51 @@ h1{font-weight:500;font-size:clamp(38px,5.8vw,82px);line-height:1;letter-spacing
   .lang h2{font-size:clamp(44px,3.2vw,72px)}
   .lang p{font-size:clamp(28px,2vw,40px)}
 }
+@media (min-width:2200px){
+  body{font-size:22px}
+  h1{font-size:clamp(190px,7.4vw,260px)}
+  .hero__lead{font-size:clamp(30px,1.4vw,38px)}
+  .btn{height:64px;padding:0 36px;font-size:20px}
+  .nav__bar{height:84px}
+  .logo{font-size:26px}
+  .mark{height:42px;width:42px}
+  .nav__links{font-size:20px;gap:36px}
+  .project h2{font-size:clamp(52px,2.2vw,72px)}
+  .rows li{font-size:22px}
+  .shot{max-width:min(1250px,100%)}
+  .lang h2{font-size:clamp(72px,3vw,96px)}
+  .lang p{font-size:clamp(40px,1.8vw,54px)}
+  .mail{height:96px;font-size:34px}
+  .foot{font-size:17px}
+}
+@media (max-width:860px){
+  .hero{min-height:auto}
+  .hero__in{padding-block:72px 56px}
+  h1{font-size:clamp(40px,11vw,76px)}
+  .lang{padding-block:56px}
+}
+@media (max-width:560px){
+  .nav__bar{height:58px;gap:14px}
+  .logo{font-size:18px;gap:9px}
+  .mark{height:28px;width:28px}
+  .nav__links{gap:16px;padding-left:14px;font-size:14px}
+  .hero__in{padding-block:56px 44px}
+  .btn{height:44px;padding:0 18px;font-size:14px}
+  .project,.contact{padding-block:56px}
+  .rows li{font-size:15px;padding:12px 0}
+  .mail{margin-top:32px;height:56px;padding:0 20px;font-size:16px}
+  .mail span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .foot{margin-top:56px;font-size:13px}
+}
+@media (max-width:380px){
+  .logo{font-size:16px}
+  .nav__links{gap:12px;padding-left:10px;font-size:13px}
+  .btn-row .btn{flex:1 1 100%;justify-content:center}
+}
+@media (max-height:520px) and (orientation:landscape){
+  .hero{min-height:auto}
+  .hero__in{padding-block:48px 40px}
+}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -140,6 +185,7 @@ h1{font-weight:500;font-size:clamp(38px,5.8vw,82px);line-height:1;letter-spacing
     <a class="logo" href="#top"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M2 2h11v17h17v11H8a6 6 0 0 1-6-6z"/><circle class="b" cx="24" cy="8" r="6"/></svg>LivoByte</a>
     <nav class="nav__links" aria-label="Main">
       <a class="zlink" href="#zeroos">Zero OS</a>
+      <a class="zlink" href="#contact">Contact us</a>
     </nav>
   </div>
 </header>
