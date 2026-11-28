@@ -167,9 +167,6 @@ h1{font-weight:500;font-size:clamp(38px,5.8vw,82px);line-height:1;letter-spacing
   .mail span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .foot{margin-top:56px;font-size:13px}
 }
-@media (max-width:480px){
-  .nav__links a[href="#zero-lang"]{display:none}
-}
 @media (max-width:380px){
   .logo{font-size:16px}
   .nav__links{gap:12px;padding-left:10px;font-size:13px}
@@ -190,7 +187,6 @@ h1{font-weight:500;font-size:clamp(38px,5.8vw,82px);line-height:1;letter-spacing
     <a class="logo" href="#top"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M2 2h11v17h17v11H8a6 6 0 0 1-6-6z"/><circle class="b" cx="24" cy="8" r="6"/></svg>LivoByte</a>
     <nav class="nav__links" aria-label="Main">
       <a class="zlink" href="#zeroos">Zero OS</a>
-      <a class="zlink" href="#zero-lang">Zero language</a>
       <a class="zlink" href="#contact">Contact us</a>
     </nav>
   </div>
@@ -284,7 +280,7 @@ h1{font-weight:500;font-size:clamp(38px,5.8vw,82px);line-height:1;letter-spacing
   var links=document.querySelectorAll('.nav__links a');
   var map={};
   links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
-  var ids=Object.keys(map);
+  var ids=['zeroos','zero-lang','contact'];
   var ticking=false;
   function update(){
     ticking=false;
