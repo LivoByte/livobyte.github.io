@@ -117,7 +117,10 @@ h1{font-weight:500;font-size:clamp(38px,5.8vw,82px);line-height:1;letter-spacing
 .mail:hover::before{transform:none}
 .mail svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}
 .mail:hover svg{transform:translateX(6px)}
-.foot{margin-top:clamp(64px,9vw,112px);padding-block:36px 40px;border-top:1px solid rgba(223,222,219,.14);display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:14px;color:var(--dark-muted)}
+.foot{margin-top:clamp(64px,9vw,112px);padding-block:36px 40px;border-top:1px solid rgba(223,222,219,.14);display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:14px;color:var(--dark-muted)}.foot__links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.foot__links a{color:var(--dark-ink);text-decoration:none}
+.foot__links a:hover{text-decoration:underline;text-underline-offset:3px}
+
 .foot .logo{color:var(--dark-ink);font-size:16px}
 .foot .mark{height:28px;width:28px}
 
@@ -203,6 +206,19 @@ h1{font-weight:500;font-size:clamp(38px,5.8vw,82px);line-height:1;letter-spacing
 @keyframes rcore{0%{transform:scale(.3);opacity:0}25%{opacity:1}100%{transform:scale(1.5);opacity:0}}
 @keyframes rwave{0%{transform:scale(.05);opacity:0}12%{opacity:1}100%{transform:scale(1);opacity:0}}
 @media (prefers-reduced-motion:reduce){.ripple{display:none}}
+
+.doc{padding-block:clamp(72px,10vw,120px)}
+.doc__in{max-width:42rem}
+.kicker{font-size:14px;letter-spacing:.02em;color:var(--muted);margin-bottom:12px}
+.doc h2{margin-top:2.2em;font-weight:500;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.03em;line-height:1.15}
+.doc h2:first-of-type{margin-top:0}
+.doc p,.doc li{font-size:16.5px;line-height:1.65}
+.doc p{margin-top:14px}
+.doc ul{margin:14px 0 0;padding:0 0 0 1.15em}
+.doc li+li{margin-top:6px}
+.doc a{color:var(--accent);text-underline-offset:3px}
+.effective{margin-top:14px;color:var(--muted);font-size:16px}
+
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -269,15 +285,79 @@ h1{font-weight:500;font-size:clamp(38px,5.8vw,82px);line-height:1;letter-spacing
 </section>
 </main>
 
+
+<section class="doc" aria-labelledby="legal-h">
+<article class="wrap doc__in" id="legal">
+    <p class="kicker">Combined website legal notice</p>
+    <h2 id="legal-h">Legal notice</h2>
+    <p class="effective">Revised draft. Effective date: 29 November 2026.</p>
+    <p class="lede">This document is an informational website notice for the LivoByte brand and its projects. It is not a legal opinion, a company-registration certificate, a trademark registration, or a guarantee of compliance with every country's laws.</p>
+
+    <h2 id="identity">1. Identity and status</h2>
+    <p>LivoByte is an independent software-development brand used to present and develop software projects, including Zero OS and Zero Language. The brand is currently operated as an independent project and is not represented by this document as an incorporated company or separate legal person.</p>
+    <ul>
+      <li>Founder: Amirabbas Bahary Mavi</li>
+      <li>Public role: Founder & CEO</li>
+      <li>Operating location: Iran</li>
+      <li>Website: <a href="https://livobyte.github.io/">https://livobyte.github.io/</a></li>
+      <li>Contact: <a href="mailto:livobyte@protonmail.com">livobyte@protonmail.com</a></li>
+    </ul>
+    <p>The title “Founder & CEO” describes the founder's public role within the project. It does not represent that LivoByte is incorporated or that the title independently confers authority to enter into contracts on behalf of a registered company.</p>
+
+    <h2 id="projects">2. Projects and availability</h2>
+    <p>LivoByte currently presents projects including Zero OS and Zero Language. Project status, features, release dates, and availability may differ by project and may change over time. A project should not be considered released or available for download unless an official release or download is published through an identified LivoByte channel.</p>
+
+    <h2 id="copyright">3. Copyright and intellectual property</h2>
+    <p>Original source code, documentation, graphics, and other creative materials created for LivoByte may be protected by copyright under applicable law. Copyright protection applies to eligible original expression, not to an idea, name, short phrase, or brand identity as such.</p>
+    <p>The LivoByte name is used as a brand identifier. Trademark law, rather than copyright, is generally the relevant form of protection for a brand name. No statement in this document claims that the LivoByte name is a registered trademark.</p>
+    <p>The original LivoByte logo artwork may be protected by copyright if it meets the applicable originality requirements and the relevant rights belong to its creator or have been validly transferred. Use of the logo as a brand identifier may also be eligible for trademark protection. No statement in this document claims that the logo is a registered trademark.</p>
+    <p>Rights in each work depend on authorship, applicable law, agreements, and any third-party materials used. LivoByte does not claim ownership of third-party code, fonts, images, libraries, or other materials merely because they appear in or are used by a project.</p>
+
+    <h2 id="trademark">4. Trademark and brand notice</h2>
+    <p>“LivoByte”, its logo, and project names are used to identify the LivoByte brand and its work. They should not be used in a way that falsely suggests sponsorship, endorsement, affiliation, or official distribution by LivoByte. This notice is not a claim of completed trademark registration in Iran or any other jurisdiction.</p>
+    <p>Any trademark application or registration is a separate legal process. Until a registration is granted, LivoByte will not describe the name or logo as a registered trademark.</p>
+
+    <h2 id="licensing">5. Software licensing and GitHub repositories</h2>
+    <p>Unless a separate licence or written permission is published for a particular project or file, LivoByte does not grant a general licence to use, modify, redistribute, or commercially exploit that material outside permissions provided by the relevant hosting platform or applicable law.</p>
+    <p>Public GitHub repositories may be viewed and forked through GitHub in accordance with GitHub's Terms of Service. This platform permission should not be treated as a general software licence for uses outside GitHub. Third-party components remain subject to their own licences and notices.</p>
+    <p>A project-specific licence may be added later. If one is published, that licence will govern the material and uses within its stated scope.</p>
+
+    <h2 id="website">6. Website use and disclaimers</h2>
+    <p>Information on this website is provided for general informational purposes. Project descriptions, features, and plans may be updated, changed, or withdrawn. Unless expressly stated otherwise, software and materials are provided without a promise that they will be uninterrupted, error-free, or suitable for a particular purpose.</p>
+    <p>Nothing in this notice excludes or limits a right or remedy that cannot legally be excluded or limited under applicable law.</p>
+
+    <h2 id="privacy">7. Privacy notice</h2>
+    <p>The LivoByte website is hosted using GitHub Pages. LivoByte does not currently operate website accounts, contact forms, newsletter subscriptions, or its own analytics service on this site, based on the site's current setup.</p>
+    <p>GitHub, as the hosting and platform provider, may process technical information relating to visits. GitHub states that it logs and stores visitor IP addresses for security purposes. This processing is performed by GitHub under its own terms and privacy documentation; it should not be described as a database or visitor-information system operated by LivoByte.</p>
+    <p>If LivoByte later adds analytics, cookies, accounts, forms, telemetry, or other features that collect or process personal information, this notice should be reviewed and updated before those features are launched.</p>
+
+    <h2 id="external">8. External services and third-party materials</h2>
+    <p>The website may link to external services, including GitHub. Those services operate under their own terms and privacy policies. LivoByte is not responsible for the content or practices of external services that it does not control.</p>
+
+    <h2 id="changes">9. Changes to this notice</h2>
+    <p>This notice may be revised as LivoByte's projects, services, legal status, or data practices change. The effective date at the top indicates the date of this version.</p>
+
+    <h2 id="contact">10. Contact</h2>
+    <p>For questions about the LivoByte website, brand, or projects, contact: <a href="mailto:livobyte@protonmail.com">livobyte@protonmail.com</a></p>
+
+    <h2 id="important">11. Important legal-use note</h2>
+    <p>This document is a public-facing informational draft. Publishing it does not incorporate LivoByte, register a trademark, transfer intellectual-property ownership, or create a contract with every visitor. Formal contracts, intellectual-property transfers, trademark filings, and other legally binding transactions may require additional formalities and, depending on the person's legal capacity and applicable law, assistance or authorization from a parent, guardian, or qualified legal professional.</p>
+    <p>End of document.</p>
+  </article>
+</section>
 <footer class="dark" id="contact" aria-labelledby="contact-h">
   <div class="wrap">
     <div class="contact">
       <h2 id="contact-h">Questions or feedback about Zero OS?</h2>
       <p>Send us an email. We read everything, and we'll reply when there's something to tell you.</p>
-      <a class="mail" href="mailto:hello@livobyte.example"><span>hello@livobyte.example</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5"/></svg></a>
+      <a class="mail" href="mailto:livobyte@protonmail.com"><span>livobyte@protonmail.com</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5"/></svg></a>
     </div>
     <div class="foot">
       <a class="logo" href="#top"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M2 2h11v17h17v11H8a6 6 0 0 1-6-6z"/><circle class="b" cx="24" cy="8" r="6"/></svg>LivoByte</a>
+      <nav class="foot__links" aria-label="Footer">
+        <a href="#legal">Legal notice</a>
+        <a href="mailto:livobyte@protonmail.com">livobyte@protonmail.com</a>
+      </nav>
       <span>&copy; 2026 LivoByte. Still a work in progress.</span>
     </div>
   </div>
