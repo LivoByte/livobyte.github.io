@@ -63,9 +63,9 @@ ul{padding:0;list-style:none}
 .nav__links{padding-left:clamp(20px,3vw,40px);border-left:1px solid var(--rule)}
 .zlink{white-space:nowrap;display:inline-flex;align-items:center;gap:9px;font-weight:500;letter-spacing:-.01em}
 .hero{position:relative;overflow:hidden;min-height:min(calc(100vh - 65px),max(520px,60vw));min-height:min(calc(100svh - 65px),max(520px,60vw));display:flex;align-items:flex-end;perspective:1400px;transform-style:preserve-3d}
-.halo{position:absolute;left:0;top:0;width:min(92vw,1400px);aspect-ratio:1;pointer-events:none;border-radius:50%;
+.halo{position:fixed;left:0;top:0;width:min(92vw,1400px);aspect-ratio:1;pointer-events:none;border-radius:50%;z-index:2;
   background:radial-gradient(closest-side,rgba(36,86,214,.22),rgba(36,86,214,.08) 55%,rgba(36,86,214,0) 100%);
-  filter:blur(40px);transform:translate3d(calc(var(--hx,70vw) - 50%),calc(var(--hy,38%) - 50%),0);will-change:transform;opacity:.75}
+  filter:blur(40px);transform:translate3d(calc(var(--hx,70vw) - 50%),calc(var(--hy,38vh) - 50%),0);will-change:transform;opacity:.58}
 .halo i{position:absolute;inset:0;border-radius:50%;background:inherit;animation:breathe 14s ease-in-out infinite alternate;filter:blur(12px)}
 @keyframes breathe{from{transform:scale(.96);opacity:.65}to{transform:scale(1.04);opacity:.9}}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(80px,14vh,160px);background:linear-gradient(to bottom,transparent,var(--bg));pointer-events:none;z-index:0}
@@ -294,6 +294,7 @@ body.legal-view .doc{display:block}
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
+<div class="halo" id="halo" aria-hidden="true"><i></i></div>
 
 <header class="nav">
   <div class="wrap nav__bar">
@@ -308,7 +309,6 @@ body.legal-view .doc{display:block}
 
 <main id="top">
   <section class="hero" aria-labelledby="hero-h">
-    <div class="halo" id="halo" aria-hidden="true"><i></i></div>
     <div class="wrap hero__in">
       <h1 id="hero-h"><span class="w"><span style="--i:0">Independent</span></span> <span class="w"><span style="--i:1">software</span></span> <span class="w"><span style="--i:2">studio.</span></span></h1>
       <p class="hero__lead fade" style="--d:0">LivoByte is a small independent studio. Zero OS is what we're building now — currently at Beta v2 (after Beta v1). <span>There's no release date yet.</span></p>
@@ -438,13 +438,12 @@ body.legal-view .doc{display:block}
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Track a real mouse anywhere over the hero; keep lite mode inexpensive.
-  var halo=document.getElementById('halo'), hero=halo.parentElement;
+  var halo=document.getElementById('halo');
   var tx=0,ty=0,cx=0,cy=0,run=false,ready=false;
   var lite=root.classList.contains('low-power');
   function moveHalo(e){
     if(e.pointerType && e.pointerType!=='mouse' && e.pointerType!=='pen')return;
-    var r=hero.getBoundingClientRect();
-    tx=e.clientX-r.left;ty=e.clientY-r.top;
+    tx=e.clientX;ty=e.clientY;
     if(lite){
       halo.style.setProperty('--hx',tx+'px');
       halo.style.setProperty('--hy',ty+'px');
