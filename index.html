@@ -93,7 +93,7 @@ h1{font-weight:500;font-size:clamp(38px,5.8vw,82px);line-height:1;letter-spacing
 .project__grid > div:first-child{transform:translateZ(12px)}
 /* TODO: milestones list once we have some to show */
 .rows{margin-top:32px}
-.shot{position:relative;margin:0;width:100%;max-width:min(1000px,100%);justify-self:end;border-radius:12px;overflow:hidden;box-shadow:0 16px 32px -12px rgba(38,37,30,.25),0 32px 64px -20px rgba(38,37,30,.15),inset 0 1px 0 rgba(255,255,255,.4);transform-style:preserve-3d;perspective:1400px;transition:transform .6s var(--ease),box-shadow .6s var(--ease);will-change:transform;transform:translateZ(0)}
+.shot{position:relative;z-index:3;margin:0;width:100%;max-width:min(1000px,100%);justify-self:end;border-radius:12px;overflow:hidden;box-shadow:0 16px 32px -12px rgba(38,37,30,.25),0 32px 64px -20px rgba(38,37,30,.15),inset 0 1px 0 rgba(255,255,255,.4);transform-style:preserve-3d;perspective:1400px;transition:transform .6s var(--ease),box-shadow .6s var(--ease);will-change:transform;transform:translateZ(0)}
 .shot::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(38,37,30,.08);pointer-events:none;z-index:1}
 .shot img{display:block;width:100%;height:auto;transform:translateZ(1px)}
 .project p.lede{margin-top:18px;max-width:30em;color:var(--muted)}
