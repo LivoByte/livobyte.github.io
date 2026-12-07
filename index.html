@@ -240,6 +240,15 @@ body.legal-view .doc{display:block}
 }
 .low-power .halo,
 .low-power .ripple{display:none !important}
+.low-power .halo{
+  display:none !important;
+  filter:none !important;
+}
+.low-power .hero,
+.low-power .project__grid{
+  perspective:none !important;
+  transform-style:flat !important;
+}
 .low-power .shot{
   transform:none !important;
   transform-style:flat !important;
@@ -277,7 +286,7 @@ body.legal-view .doc{display:block}
   var connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
   var slowConnection = connection && (connection.saveData || /^(slow-2g|2g|3g)$/.test(connection.effectiveType || ''));
   var forceLite = location.search.indexOf('lite=1') !== -1;
-  if (forceLite || slowConnection || (cores && cores <= 6) || (memory && memory <= 6)) {
+  if (forceLite || slowConnection || (cores && cores <= 8) || (memory && memory <= 8)) {
     document.documentElement.classList.add('low-power');
   }
 })();
@@ -470,7 +479,7 @@ body.legal-view .doc{display:block}
 <script>
 (function(){
   var hero=document.querySelector('.hero');
-  if(!hero||document.documentElement.classList.contains('low-power')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(!hero||document.documentElement.classList.contains('low-power')||matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(pointer:fine)').matches)return;
   hero.addEventListener('pointerdown',function(e){
     if(e.target.closest('a,button'))return;
     var r=hero.getBoundingClientRect();
@@ -488,7 +497,7 @@ body.legal-view .doc{display:block}
 <script>
 (function(){
   var shots=document.querySelectorAll('.shot');
-  if(!shots.length||document.documentElement.classList.contains('low-power')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(!shots.length||document.documentElement.classList.contains('low-power')||matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(pointer:fine)').matches)return;
   var max=4.2;
   shots.forEach(function(shot){
     shot.addEventListener('pointermove',function(e){
