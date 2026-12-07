@@ -232,18 +232,23 @@ body.legal-view .doc{display:block}
 @media (max-width:560px){.nav__legal{height:34px;padding:0 12px;font-size:13px}}
 
 
-/* Low-power rendering: preserve layout and typography, skip costly effects. */
+/* Low-power rendering: keep the visual identity, reduce the cost of effects. */
 .low-power .nav{
   backdrop-filter:none !important;
   -webkit-backdrop-filter:none !important;
   background:var(--bg) !important;
 }
-.low-power .halo,
-.low-power .ripple{display:none !important}
 .low-power .halo{
-  display:none !important;
-  filter:none !important;
+  display:block !important;
+  filter:blur(12px) !important;
+  opacity:.28 !important;
+  animation:none !important;
 }
+.low-power .halo i{
+  filter:none !important;
+  animation:none !important;
+}
+.low-power .ripple{display:none !important}
 .low-power .hero,
 .low-power .project__grid{
   perspective:none !important;
@@ -255,24 +260,19 @@ body.legal-view .doc{display:block}
   perspective:none !important;
   transition:none !important;
   will-change:auto !important;
-  box-shadow:none !important;
+  box-shadow:0 5px 14px -8px rgba(38,37,30,.20) !important;
 }
-.low-power *,
-.low-power *::before,
-.low-power *::after{
-  animation:none !important;
-  transition:none !important;
-  scroll-behavior:auto !important;
-}
+.low-power .shot::after{box-shadow:inset 0 0 0 1px rgba(38,37,30,.06)}
+.low-power .shot img{transform:none}
+.low-power .w>span,
+.low-power .fade,
+.low-power .halo,
+.low-power .halo i{animation:none !important}
 .low-power .btn,
 .low-power .mail,
 .low-power .logo,
-.low-power .rows li{box-shadow:none !important}
-
-
-.low-power .hero::after{display:none}
-.low-power .shot::after{box-shadow:none}
-.low-power .shot img{transform:none}
+.low-power .rows li{transition:none !important}
+.low-power .hero::after{display:block;opacity:.45}
 .low-power .hero,.low-power .project,.low-power .lang,.low-power .doc{
   background-attachment:scroll !important;
 }
