@@ -231,8 +231,47 @@ body.legal-view .doc{display:block}
 .nav__legal:hover{background:rgba(38,37,30,.06)}
 @media (max-width:560px){.nav__legal{height:34px;padding:0 12px;font-size:13px}}
 
+
+/* Low-power rendering: preserve layout and typography, skip costly effects. */
+.low-power .nav{
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+  background:var(--bg) !important;
+}
+.low-power .halo,
+.low-power .ripple{display:none !important}
+.low-power .shot{
+  transform:none !important;
+  transform-style:flat !important;
+  perspective:none !important;
+  transition:none !important;
+  will-change:auto !important;
+  box-shadow:none !important;
+}
+.low-power *,
+.low-power *::before,
+.low-power *::after{
+  animation:none !important;
+  transition:none !important;
+  scroll-behavior:auto !important;
+}
+.low-power .btn,
+.low-power .mail,
+.low-power .logo,
+.low-power .rows li{box-shadow:none !important}
+
 </style>
 <script>document.documentElement.classList.add('js')</script>
+<script>
+/* Enable the lightweight rendering path on lower-powered devices. */
+(function(){
+  var cores = navigator.hardwareConcurrency || 0;
+  var memory = navigator.deviceMemory || 0;
+  if ((cores && cores <= 4) || (memory && memory <= 4)) {
+    document.documentElement.classList.add('low-power');
+  }
+})();
+</script>
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
@@ -381,7 +420,7 @@ body.legal-view .doc{display:block}
 
   // halo follows the pointer, loosely
   var halo=document.getElementById('halo'), hero=halo.parentElement;
-  if(!reduce && matchMedia('(pointer:fine)').matches){
+  if(!root.classList.contains('low-power') && !reduce && matchMedia('(pointer:fine)').matches){
     var tx=0,ty=0,cx=0,cy=0,run=false,ready=false;
     function box(){var r=hero.getBoundingClientRect();return r}
     function tick(){cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;halo.style.setProperty('--hx',cx+'px');halo.style.setProperty('--hy',cy+'px');
@@ -432,7 +471,7 @@ body.legal-view .doc{display:block}
 <script>
 (function(){
   var hero=document.querySelector('.hero');
-  if(!hero||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(!hero||document.documentElement.classList.contains('low-power')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   hero.addEventListener('pointerdown',function(e){
     if(e.target.closest('a,button'))return;
     var r=hero.getBoundingClientRect();
@@ -450,7 +489,7 @@ body.legal-view .doc{display:block}
 <script>
 (function(){
   var shots=document.querySelectorAll('.shot');
-  if(!shots.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(!shots.length||document.documentElement.classList.contains('low-power')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var max=4.2;
   shots.forEach(function(shot){
     shot.addEventListener('pointermove',function(e){
