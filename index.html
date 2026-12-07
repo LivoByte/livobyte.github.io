@@ -437,24 +437,30 @@ body.legal-view .doc{display:block}
   var root=document.documentElement;
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // The blue halo follows the pointer; low-power mode skips smoothing.
+  // Track a real mouse anywhere over the hero; keep lite mode inexpensive.
   var halo=document.getElementById('halo'), hero=halo.parentElement;
-  if(!reduce && matchMedia('(pointer:fine)').matches){
-    if(root.classList.contains('low-power')){
-      hero.addEventListener('pointermove',function(e){
-        var r=hero.getBoundingClientRect();
-        halo.style.setProperty('--hx',(e.clientX-r.left)+'px');
-        halo.style.setProperty('--hy',(e.clientY-r.top)+'px');
-      },{passive:true});
-    }else{
-      var tx=0,ty=0,cx=0,cy=0,run=false,ready=false;
-      function tick(){cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;halo.style.setProperty('--hx',cx+'px');halo.style.setProperty('--hy',cy+'px');
-        if(Math.abs(tx-cx)>.5||Math.abs(ty-cy)>.5){requestAnimationFrame(tick)}else{run=false}}
-      hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;
-        if(!ready){cx=r.width*.7;cy=r.height*.38;ready=true}
-        if(!run){run=true;requestAnimationFrame(tick)}});
+  var tx=0,ty=0,cx=0,cy=0,run=false,ready=false;
+  var lite=root.classList.contains('low-power');
+  function moveHalo(e){
+    if(e.pointerType && e.pointerType!=='mouse' && e.pointerType!=='pen')return;
+    var r=hero.getBoundingClientRect();
+    tx=e.clientX-r.left;ty=e.clientY-r.top;
+    if(lite){
+      halo.style.setProperty('--hx',tx+'px');
+      halo.style.setProperty('--hy',ty+'px');
+      return;
     }
+    if(!ready){cx=tx;cy=ty;ready=true}
+    if(!run){run=true;requestAnimationFrame(tick)}
   }
+  function tick(){
+    cx+=(tx-cx)*.10;cy+=(ty-cy)*.10;
+    halo.style.setProperty('--hx',cx+'px');
+    halo.style.setProperty('--hy',cy+'px');
+    if(Math.abs(tx-cx)>.5||Math.abs(ty-cy)>.5){requestAnimationFrame(tick)}
+    else{run=false}
+  }
+  document.addEventListener('pointermove',moveHalo,{passive:true});
 
 })();
 </script>
