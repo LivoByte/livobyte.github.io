@@ -1159,73 +1159,39 @@ fn main() {
 
 <script id="livo-scroll-controller">
 (function(){
-  var nav=document.querySelector('header.nav'),topButton=document.getElementById('scroll-top');
+  var nav=document.querySelector('header.nav');
+  var topButton=document.getElementById('scroll-top');
   if(!nav)return;
-  var previous=window.scrollY||0,scheduled=false;
+  var previous=window.scrollY||0;
+  var scheduled=false;
   function update(){
-    scheduled=false;var current=window.scrollY||0,delta=current-previous;
-    if(topButton)topButton.classList.toggle('is-visible',current>320);
-    if(current<100){nav.classList.remove('nav--hidden');nav.classList.add('nav--shown');}
-    else if(delta>5){nav.classList.add('nav--hidden');nav.classList.remove('nav--shown');}
-    else if(delta< -5){nav.classList.remove('nav--hidden');nav.classList.add('nav--shown');}
-    previous=current;
-  }
-  function onScroll(){if(!scheduled){scheduled=true;requestAnimationFrame(update);}}
-  window.addEventListener('scroll',onScroll,{passive:true});
-  window.addEventListener('resize',onScroll,{passive:true});
-  if(topButton)topButton.addEventListener('click',function(){
-    window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-  });
-  update();
-})();
-</script>
-
-
-<script id="livo-mobile-gallery-reveal">
-(function(){
-  if(!window.matchMedia('(max-width:600px)').matches)return;
-  var cards=document.querySelectorAll('.versions .version-box');
-  if(!cards.length)return;
-  if(!('IntersectionObserver' in window)){
-    cards.forEach(function(card){card.classList.add('is-in-view');});
-    return;
-  }
-  cards.forEach(function(card){card.classList.add('mobile-reveal');});
-  var observer=new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      entry.target.classList.toggle('is-in-view',entry.isIntersecting);
-    });
-  },{threshold:0.12});
-  cards.forEach(function(card){observer.observe(card);});
-})();
-</script>
-
-
-<script id="livo-nav-scroll">
-(function(){
-  var nav=document.querySelector('.nav');
-  var topBtn=document.getElementById('scroll-top');
-  if(!nav)return;
-  var lastY=window.scrollY||0;
-  var ticking=false;
-  function update(){
-    ticking=false;
-    var y=window.scrollY||0;
-    var delta=y-lastY;
-    lastY=y;
-    if(y<=120||delta<-6){
+    scheduled=false;
+    var current=window.scrollY||0;
+    var delta=current-previous;
+    if(current<=100 || delta < -5){
       nav.classList.remove('nav--hidden');
       nav.classList.add('nav--shown');
-    }else if(delta>6){
+    }else if(delta > 5){
       nav.classList.remove('nav--shown');
       nav.classList.add('nav--hidden');
     }
-    if(topBtn)topBtn.classList.toggle('is-visible',y>600);
+    if(topButton)topButton.classList.toggle('is-visible',current>320);
+    previous=current;
   }
-  function req(){if(!ticking){ticking=true;requestAnimationFrame(update)}}
-  window.addEventListener('scroll',req,{passive:true});
-  window.addEventListener('resize',req,{passive:true});
-  if(topBtn)topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+  function onScroll(){
+    if(!scheduled){
+      scheduled=true;
+      requestAnimationFrame(update);
+    }
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll,{passive:true});
+  if(topButton){
+    topButton.addEventListener('click',function(){
+      window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    });
+  }
+  nav.classList.add('nav--shown');
   update();
 })();
 </script>
