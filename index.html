@@ -1163,41 +1163,54 @@ fn main() {
   var topButton=document.getElementById('scroll-top');
   if(!nav)return;
 
-  var lastY=window.pageYOffset||document.documentElement.scrollTop||0;
-  var ticking=false;
+  var lastY=window.pageYOffset||0;
+  var hidden=false;
 
+  function showNav(){
+    hidden=false;
+    nav.style.transform='translate3d(0,0,0)';
+    nav.style.visibility='visible';
+    nav.style.pointerEvents='auto';
+  }
+  function hideNav(){
+    hidden=true;
+    nav.style.transform='translate3d(0,-110%,0)';
+    nav.style.pointerEvents='none';
+  }
   function update(){
     var y=window.pageYOffset||document.documentElement.scrollTop||0;
-    if(y<=80 || y<lastY-1){
-      nav.style.transform='translate3d(0,0,0)';
-      nav.style.visibility='visible';
-      nav.style.pointerEvents='auto';
-    }else if(y>140 && y>lastY+1){
-      nav.style.transform='translate3d(0,-110%,0)';
-      nav.style.pointerEvents='none';
+    if(y<=80){
+      showNav();
+    }else if(y<lastY){
+      showNav();
+    }else if(y>lastY){
+      hideNav();
     }
     if(topButton)topButton.classList.toggle('is-visible',y>320);
     lastY=y;
-    ticking=false;
   }
 
-  window.addEventListener('scroll',function(){
-    if(!ticking){
-      ticking=true;
-      window.requestAnimationFrame(update);
-    }
+  window.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('wheel',function(e){
+    if(e.deltaY<0)showNav();
   },{passive:true});
-
+  var touchY=null;
+  window.addEventListener('touchstart',function(e){
+    touchY=e.touches.length?e.touches[0].clientY:null;
+  },{passive:true});
+  window.addEventListener('touchmove',function(e){
+    if(touchY!==null && e.touches.length && e.touches[0].clientY>touchY)showNav();
+    if(e.touches.length)touchY=e.touches[0].clientY;
+  },{passive:true});
   window.addEventListener('resize',function(){
-    lastY=window.pageYOffset||document.documentElement.scrollTop||0;
-    if(lastY<=80)nav.style.transform='translate3d(0,0,0)';
+    lastY=window.pageYOffset||0;
+    if(lastY<=80)showNav();
   },{passive:true});
-
   if(topButton)topButton.addEventListener('click',function(){
     window.scrollTo({top:0,behavior:'smooth'});
   });
 
-  nav.style.transform='translate3d(0,0,0)';
+  showNav();
   update();
 })();
 </script>
