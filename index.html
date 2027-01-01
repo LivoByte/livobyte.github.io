@@ -1164,34 +1164,38 @@ fn main() {
   if(!nav)return;
   var previous=window.scrollY||0;
   var scheduled=false;
+  function show(){nav.classList.remove('nav--hidden');nav.classList.add('nav--shown');}
+  function hide(){if((window.scrollY||0)>100){nav.classList.remove('nav--shown');nav.classList.add('nav--hidden');}}
   function update(){
     scheduled=false;
     var current=window.scrollY||0;
     var delta=current-previous;
-    if(current<=100 || delta < -5){
-      nav.classList.remove('nav--hidden');
-      nav.classList.add('nav--shown');
-    }else if(delta > 5){
-      nav.classList.remove('nav--shown');
-      nav.classList.add('nav--hidden');
-    }
+    if(current<=100)show();
+    else if(delta>1)hide();
+    else if(delta< -1)show();
     if(topButton)topButton.classList.toggle('is-visible',current>320);
     previous=current;
   }
   function onScroll(){
-    if(!scheduled){
-      scheduled=true;
-      requestAnimationFrame(update);
-    }
+    if(!scheduled){scheduled=true;requestAnimationFrame(update);}
   }
   window.addEventListener('scroll',onScroll,{passive:true});
   window.addEventListener('resize',onScroll,{passive:true});
+  window.addEventListener('wheel',function(e){if(e.deltaY>0)hide();else if(e.deltaY<0)show();},{passive:true});
+  var touchY=null;
+  window.addEventListener('touchstart',function(e){touchY=e.touches[0].clientY;},{passive:true});
+  window.addEventListener('touchmove',function(e){
+    if(touchY===null)return;
+    var next=e.touches[0].clientY;
+    if(next<touchY)hide();else if(next>touchY)show();
+    touchY=next;
+  },{passive:true});
   if(topButton){
     topButton.addEventListener('click',function(){
       window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
     });
   }
-  nav.classList.add('nav--shown');
+  show();
   update();
 })();
 </script>
