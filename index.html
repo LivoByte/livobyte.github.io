@@ -1163,58 +1163,41 @@ fn main() {
   var topButton=document.getElementById('scroll-top');
   if(!nav)return;
 
-  var lastY=window.scrollY||0;
-  var downDistance=0;
-  var scrollingDown=false;
+  var lastY=window.pageYOffset||document.documentElement.scrollTop||0;
+  var ticking=false;
 
-  function show(){
-    nav.classList.remove('nav--hidden');
-    nav.classList.add('nav--shown');
-  }
-  function hide(){
-    nav.classList.remove('nav--shown');
-    nav.classList.add('nav--hidden');
-  }
   function update(){
-    var y=window.scrollY||0;
-    var delta=y-lastY;
-
-    if(y<=100){
-      show();
-      downDistance=0;
-      scrollingDown=false;
-    }else if(delta<0){
-      // Any upward movement reveals the navigation immediately.
-      show();
-      downDistance=0;
-      scrollingDown=false;
-    }else if(delta>0){
-      if(!scrollingDown){
-        scrollingDown=true;
-        downDistance=0;
-      }
-      downDistance+=delta;
-      // Hide only after a little intentional downward movement.
-      if(downDistance>=18)hide();
+    var y=window.pageYOffset||document.documentElement.scrollTop||0;
+    if(y<=80 || y<lastY-1){
+      nav.style.transform='translate3d(0,0,0)';
+      nav.style.visibility='visible';
+      nav.style.pointerEvents='auto';
+    }else if(y>140 && y>lastY+1){
+      nav.style.transform='translate3d(0,-110%,0)';
+      nav.style.pointerEvents='none';
     }
-
     if(topButton)topButton.classList.toggle('is-visible',y>320);
     lastY=y;
+    ticking=false;
   }
 
-  window.addEventListener('scroll',update,{passive:true});
-  window.addEventListener('resize',function(){
-    lastY=window.scrollY||0;
-    if(lastY<=100)show();
+  window.addEventListener('scroll',function(){
+    if(!ticking){
+      ticking=true;
+      window.requestAnimationFrame(update);
+    }
   },{passive:true});
 
-  if(topButton){
-    topButton.addEventListener('click',function(){
-      window.scrollTo({top:0,behavior:'smooth'});
-    });
-  }
+  window.addEventListener('resize',function(){
+    lastY=window.pageYOffset||document.documentElement.scrollTop||0;
+    if(lastY<=80)nav.style.transform='translate3d(0,0,0)';
+  },{passive:true});
 
-  show();
+  if(topButton)topButton.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  nav.style.transform='translate3d(0,0,0)';
   update();
 })();
 </script>
