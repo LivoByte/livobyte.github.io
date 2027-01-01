@@ -525,15 +525,12 @@ body.legal-view .doc{display:block}
   .hero h1{font-size:clamp(44px,13vw,84px)}
 }
 
-/* blue glow that follows the pointer, above every section */
-.halo{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;z-index:8;opacity:.72;mix-blend-mode:multiply;transform:translate3d(70vw,38vh,0);will-change:transform;background:radial-gradient(closest-side,rgba(52,110,255,.34),rgba(52,110,255,.15) 45%,rgba(52,110,255,0))}
 .nav__legal,.nav__links a{white-space:nowrap}
 .project,.lang{background:transparent}
 .doc{position:relative;z-index:1}
 /* phones */
 @media (max-width:600px){
   html{scroll-padding-top:112px}
-  .halo{width:380px;height:380px;margin:-190px 0 0 -190px}
   .nav__bar{height:auto;flex-wrap:wrap;gap:0 12px;padding-top:10px}
   .logo{font-size:19px;gap:9px}
   .mark{width:28px;height:28px}
@@ -561,7 +558,6 @@ body{overflow-x:clip}
 .nav{z-index:12;transition:transform .28s ease,background-color .25s ease;will-change:transform}
 .nav.nav--hidden{transform:translateY(-110%)}
 .nav.nav--shown{transform:translateY(0)}
-.halo{z-index:8;pointer-events:none}
 header.nav,main,footer{z-index:auto}
 .nav{position:sticky;top:0}
 .scroll-top{
@@ -710,7 +706,6 @@ header.nav,main,footer{z-index:auto}
 
 <a class="skip" href="#top">Skip to content</a>
 
-<div class="halo" id="halo" aria-hidden="true"></div>
 <button class="scroll-top" id="scroll-top" type="button" aria-label="Go back to top">
   <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg>
   <span>Go to top</span>
@@ -976,31 +971,6 @@ fn main() {
   </div>
 
 </footer>
-
-<script id="livo-pointer-glow">
-(function(){
-  var halo=document.getElementById('halo');
-  if(!halo)return;
-  var fine=window.matchMedia&&window.matchMedia('(pointer:fine)').matches;
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!fine){halo.style.display='none';return;}
-  var x=innerWidth*.65,y=innerHeight*.35,px=x,py=y,raf=0;
-  function render(){
-    raf=0;px+=(x-px)*(reduce?1:.2);py+=(y-py)*(reduce?1:.2);
-    halo.style.transform='translate3d('+px+'px,'+py+'px,0)';
-    if(Math.abs(x-px)>.25||Math.abs(y-py)>.25)raf=requestAnimationFrame(render);
-  }
-  function point(e){
-    if(e.pointerType==='touch')return;
-    x=e.clientX;y=e.clientY;if(!raf)raf=requestAnimationFrame(render);
-  }
-  window.addEventListener('pointermove',point,{passive:true});
-  window.addEventListener('pointerdown',point,{passive:true});
-  window.addEventListener('blur',function(){x=innerWidth*.65;y=innerHeight*.35;if(!raf)raf=requestAnimationFrame(render);});
-  window.addEventListener('resize',function(){x=Math.min(x,innerWidth);y=Math.min(y,innerHeight);if(!raf)raf=requestAnimationFrame(render);},{passive:true});
-  halo.style.transform='translate3d('+x+'px,'+y+'px,0)';
-})();
-</script>
 
 <script>
 
