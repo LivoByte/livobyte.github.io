@@ -8,15 +8,15 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<title>LivoByte: independent software studio building Zero OS</title>
+<title>LivoByte — Zero OS and Zero Language</title>
 
-<meta name="description" content="LivoByte is an independent software studio. Zero OS is at Beta v2. No release date is announced.">
+<meta name="description" content="LivoByte is an independent software studio developing Zero OS and Zero Language, a self-hosting compiled programming language.">
 
 <meta property="og:type" content="website">
 
-<meta property="og:title" content="LivoByte: independent software studio building Zero OS">
+<meta property="og:title" content="LivoByte — Zero OS and Zero Language">
 
-<meta property="og:description" content="Zero OS is at Beta v2. No release date is announced yet.">
+<meta property="og:description" content="Discover Zero OS and Zero Language, a self-hosting compiled programming language.">
 
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 
@@ -800,16 +800,39 @@ header.nav,main,footer{z-index:auto}
 
     <article class="proj" id="zero-lang" aria-labelledby="lang-h">
       <div class="proj__head">
-        <h3 id="lang-h">Zero language</h3>
+        <h3 id="lang-h">Zero Language</h3>
         <div>
-          <p>Zero language is the heart of Zero OS. It is also a full, standalone language.</p>
-          <p class="proj__note">It is a compiled language. The compiler builds programs for Zero OS, Linux and Windows.</p>
-          <a class="btn btn--quiet" href="mailto:livobyte@protonmail.com?subject=Zero%20language">Ask about Zero language</a>
+          <p>A small, compiled programming language designed for writing native programs. Zero is also self-hosting: its compiler is written in Zero.</p>
+          <p class="proj__note">The current compiler targets 64-bit Windows and x86-64 Linux. Zero is developed alongside Zero OS, but the language can be used independently.</p>
+          <a class="btn btn--quiet" href="https://github.com/LivoByte/zero-language" target="_blank" rel="noopener noreferrer">Explore Zero on GitHub</a>
         </div>
       </div>
-      <figure class="code"><figcaption>hello.zero</figcaption><pre tabindex="0"><code>app "HartHello"
 
-fn fib(n: i32) -&gt; i32 {
+      <div class="proj__head">
+        <div>
+          <h4>Language features</h4>
+          <ul>
+            <li>Functions, variables, globals, and block-scoped variables</li>
+            <li>Conditionals, loops, break, and continue</li>
+            <li>Structs, methods, enums, arrays, and maps</li>
+            <li>Whole numbers, signed integers, and decimal numbers</li>
+            <li>Text interpolation, printing, and file operations</li>
+            <li>Imports, checked arithmetic, and error handling</li>
+            <li>Windows GUI controls</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Getting started</h4>
+          <p>Clone or download the repository, run the installer for your platform, then compile one of the examples.</p>
+          <p class="proj__note">Windows: run <code>install.cmd</code>. Linux: run <code>sh install.sh</code>. Full instructions and examples are in the repository README.</p>
+        </div>
+      </div>
+
+      <figure class="code">
+        <figcaption>examples/hello.zero</figcaption>
+        <pre tabindex="0"><code>app "HartHello"
+
+fn fib(n: u64) -&gt; u64 {
     if n &lt; 2 { return n }
     return fib(n - 1) + fib(n - 2)
 }
@@ -817,7 +840,9 @@ fn fib(n: i32) -&gt; i32 {
 fn main() {
     print("Hello from a compiled Zero program!")
     for i in 1..11 { print(fib(i)) }
-}</code></pre></figure>
+}</code></pre>
+      </figure>
+      <p class="proj__note">This is a real example from the repository. The compiler source is in <code>src/zc.zero</code>, and the standard library is in <code>zerolib/</code>.</p>
     </article>
   </div>
 </section>
