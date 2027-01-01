@@ -1164,10 +1164,8 @@ fn main() {
   if(!nav)return;
 
   var lastY=window.scrollY||0;
-  var direction=0;
-  var distance=0;
-  var scheduled=false;
-  var threshold=7;
+  var downDistance=0;
+  var scrollingDown=false;
 
   function show(){
     nav.classList.remove('nav--hidden');
@@ -1178,57 +1176,46 @@ fn main() {
     nav.classList.add('nav--hidden');
   }
   function update(){
-    scheduled=false;
     var y=window.scrollY||0;
     var delta=y-lastY;
 
     if(y<=100){
       show();
-      direction=0;
-      distance=0;
-    }else if(Math.abs(delta)>0){
-      var nextDirection=delta>0?1:-1;
-      if(nextDirection!==direction){
-        direction=nextDirection;
-        distance=0;
+      downDistance=0;
+      scrollingDown=false;
+    }else if(delta<0){
+      // Any upward movement reveals the navigation immediately.
+      show();
+      downDistance=0;
+      scrollingDown=false;
+    }else if(delta>0){
+      if(!scrollingDown){
+        scrollingDown=true;
+        downDistance=0;
       }
-      distance+=Math.abs(delta);
-      if(distance>=threshold){
-        if(direction===1)hide();
-        else show();
-        distance=0;
-      }
+      downDistance+=delta;
+      // Hide only after a little intentional downward movement.
+      if(downDistance>=18)hide();
     }
 
     if(topButton)topButton.classList.toggle('is-visible',y>320);
     lastY=y;
   }
-  function onScroll(){
-    if(!scheduled){
-      scheduled=true;
-      requestAnimationFrame(update);
-    }
-  }
 
-  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('scroll',update,{passive:true});
   window.addEventListener('resize',function(){
     lastY=window.scrollY||0;
-    direction=0;
-    distance=0;
     if(lastY<=100)show();
   },{passive:true});
 
   if(topButton){
     topButton.addEventListener('click',function(){
-      window.scrollTo({
-        top:0,
-        behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'
-      });
+      window.scrollTo({top:0,behavior:'smooth'});
     });
   }
 
   show();
-  onScroll();
+  update();
 })();
 </script>
 
